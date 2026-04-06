@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Your Special Gift ✨</title>
+
+    <!-- ✅ FIX FAVICON -->
+    <link rel="icon" type="image/jpeg" href="6-fv.jpeg">
+    <link rel="apple-touch-icon" href="6-fv.jpeg">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gold: #FFD700;
+            --primary-pink: #FF69B4;
+            --success-green: #00D4AA;
+            --dark-bg: #1a1a2e;
+            --glass-bg: rgba(255,255,255,0.08);
+            --text-light: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            touch-action: manipulation;
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #2d1b69 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* 🎵 AUDIO CONTROLS */
+        .audio-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .music-btn {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            padding: 12px 16px;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .music-btn:hover {
+            background: rgba(255,215,0,0.3);
+            border-color: var(--primary-gold);
+            transform: scale(1.1);
+        }
+
+        .volume-slider {
+            width: 80px;
+            height: 4px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 2px;
+            outline: none;
+            appearance: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: var(--primary-gold);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .gift-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border-radius: 30px;
+            padding: 3rem 2.5rem;
+            max-width: 600px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 
+                0 35px 60px rgba(0,0,0,0.2),
+                inset 0 1px 0 rgba(255,255,255,0.3);
+            border: 1px solid rgba(255,255,255,0.15);
+            text-align: center;
+            position: relative;
+            animation: giftReveal 2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes giftReveal {
+            0% { opacity: 0; transform: scale(0.7) rotateX(90deg); }
+            100% { opacity: 1; transform: scale(1) rotateX(0deg); }
+        }
+
+        /* ✅ GALERI 8 FOTO - GRID LAYOUT */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+            padding: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(255,215,0,0.4);
+            border-color: var(--primary-gold);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+
+        .gallery-title {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            min-width: 140px;
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--success-green), #00b894);
+            color: white;
+            box-shadow: 0 15px 30px rgba(0,212,170,0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-pink));
+            color: var(--dark-bg);
+            box-shadow: 0 15px 30px rgba(255,215,0,0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--primary-pink);
+            font-size: 1.2rem;
+            animation: heartFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes heartFloat {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Fullscreen Modal */
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.95);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-out;
+        }
+
+        .image-modal.active {
+            display: flex;
+        }
+
+        .modal-img {
+            max-width: 95%;
+            max-height: 95%;
+            border-radius: 10px;
+            box-shadow: 0 0 100px rgba(255,255,255,0.3);
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            body { padding: 1rem; }
+            .gift-container { 
+                padding: 2rem 1.5rem; 
+                width: 98%; 
+                max-width: none;
+                max-height: 95vh;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+                gap: 0.8rem;
+                padding: 0.8rem;
+            }
+            .audio-controls {
+                top: 10px;
+                right: 10px;
+                flex-direction: column;
+                gap: 8px;
+            }
+            .gallery-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 🎵 AUDIO CONTROLS -->
+    <div class="audio-controls">
+        <button class="music-btn" id="playPauseBtn" onclick="toggleMusic()">
+            <i class="fas fa-music"></i>
+            <span id="musicStatus">🎵</span>
+        </button>
+        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.1" value="0.7">
+    </div>
+
+    <!-- Fullscreen Modal -->
+    <div class="image-modal" id="imageModal">
+        <img class="modal-img" id="modalImg" src="">
+    </div>
+
+    <div class="floating-hearts" id="hearts"></div>
+    
+    <div class="gift-container">
+        <!-- ✅ JUDUL -->
+        <h1 class="gallery-title">📸 Foto Spesialmu 🎂</h1>
+        
+        <!-- ✅ GALERI 8 FOTO -->
+        <div class="gallery-grid">
+            <div class="gallery-item" onclick="openFullImage('1.jpeg')">
+                <img src="1.jpeg" class="gallery-img" alt="Foto 1">
+            </div>
+            <div class="gallery-item" onclick="openFullImage('2.jpeg')">
+                <img src="2.jpeg" class="gallery-img" alt="Foto 2">
+            </div>
+            <div class="gallery-item" onclick="openFullImage('3.jpeg')">
+                <img src="3.jpeg" class="gallery-img" alt="Foto 3">
+            </div>
+            <div class="gallery-item" onclick="openFullImage('4.jpeg')">
+                <img src="4.jpeg" class="gallery-img" alt="Foto 4">
+            </div>
+            <div class="gallery-item" onclick="openFullImage('5.jpeg')">
+                <img src="5.jpeg" class="gallery-img" alt="Foto 5">
+            </div>
+            <div class="gallery-item" onclick="openFullImage('6.jpeg')">
+                <img src="6.jpeg" class="gallery-img" alt="Foto 6">
+            </div>
+            <div class="gallery-item" onclick="openFullImage('7.jpeg')">
+                <img src="7.jpeg" class="gallery-img" alt="Foto 7">
+            </div>
+            <div class="gallery-item" onclick="openFullImage('8.jpeg')">
+                <img src="8.jpeg" class="gallery-img" alt="Foto 8">
+            </div>
+        </div>
+        
+        <!-- Tombol -->
+        <div class="action-buttons">
+            <button class="btn btn-primary" onclick="shareGift()">
+                <i class="fas fa-share-alt"></i> Share Happiness
+            </button>
+            <button class="btn btn-secondary" onclick="goBack()">
+                <i class="fas fa-home"></i> Back Home
+            </button>
+        </div>
+    </div>
+
+    <!-- 🎵 MUSIC -->
+    <audio id="birthdayMusic" loop preload="auto">
+        <source src="MUSIC.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // 🎵 MUSIC CONTROL
+        const audio = document.getElementById('birthdayMusic');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const musicStatus = document.getElementById('musicStatus');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                audio.pause();
+                playPauseBtn.innerHTML = '<i class="fas fa-music"></i> <span id="musicStatus">🎵</span>';
+                musicStatus.textContent = '🎵';
+                isPlaying = false;
+            } else {
+                audio.play().catch(e => console.log('Autoplay blocked'));
+                playPauseBtn.innerHTML = '<i class="fas fa-pause"></i> <span id="musicStatus">⏸️</span>';
+                musicStatus.textContent = '⏸️';
+                isPlaying = true;
+            }
+        }
+
+        volumeSlider.addEventListener('input', (e) => {
+            audio.volume = e.target.value;
+        });
+
+        // ✅ FULLSCREEN GALERI
+        function openFullImage(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImg');
+            modalImg.src = imageSrc;
+            modal.classList.add('active');
+        }
+
+        document.getElementById('imageModal').onclick = function() {
+            this.classList.remove('active');
+        };
+
+        // Hearts animation
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const hearts = ['💖', '💕', '💗', '💝', '✨'];
+            setInterval(() => {
+                for(let i = 0; i < 2; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.className = 'heart';
+                        heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                        heart.style.left = Math.random() * 100 + '%';
+                        heart.style.animationDelay = Math.random() * 2 + 's';
+                        heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                        heartsContainer.appendChild(heart);
+                        setTimeout(() => heart.remove(), 7000);
+                    }, i * 400);
+                }
+            }, 2500);
+        }
+
+        function shareGift() {
+            if (navigator.share) {
+                navigator.share({
+                    title: '🎉 Happy Birthday!',
+                    text: 'Check out this amazing birthday gift! 🥳✨',
+                    url: window.location.href
+                }).catch(console.error);
+            } else {
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    showToast('✅ Link copied! Share with friends! 🎉');
+                });
+            }
+        }
+
+        function goBack() {
+            audio.pause();
+            document.body.style.transition = 'opacity 0.6s ease';
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 600);
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed; top: 20px; right: 20px; background: var(--success-green);
+                color: white; padding: 1rem 1.5rem; border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0,212,170,0.4); z-index: 10000;
+                transform: translateX(400px); transition: all 0.4s ease; font-size: 0.9rem;
+            `;
+            toast.innerHTML = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.style.transform = 'translateX(0)', 100);
+            setTimeout(() => {
+                toast.style.transform = 'translateX(400px)';
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        // Mouse trail
+        document.addEventListener('mousemove', (e) => {
+            const sparkle = document.createElement('div');
+            sparkle.style.cssText = `
+                position: fixed; left: ${e.clientX}px; top: ${e.clientY}px;
+                width: 4px; height: 4px; background: var(--primary-gold);
+                border-radius: 50%; pointer-events: none; z-index: 1000;
+                animation: sparkleFade 0.6s ease-out forwards;
+            `;
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 600);
+        });
+
+        const style = document.createElement('style');
+        style.textContent = `@keyframes sparkleFade { 0% { transform: scale(0) rotate(0deg); opacity: 1; } 100% { transform: scale(1) rotate(180deg); opacity: 0; } }`;
+        document.head.appendChild(style);
+
+        // Init
+        window.addEventListener('load', () => {
+            createHearts();
+            document.body.style.opacity = '1';
+            setTimeout(() => toggleMusic(), 1000);
+        });
+
+        document.addEventListener('click', () => {
+            if (audio.paused && !isPlaying) toggleMusic();
+        }, { once: true });
+    </script>
+</body>
+</html>
